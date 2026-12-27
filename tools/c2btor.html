@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C2Btor · MChecklab</title>
+  <script>
+    (function () {
+      var t = localStorage.getItem("lab_theme");
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-page="tool" data-tool="c2btor" data-root="../">
+  <header class="site-header" id="site-header"></header>
+  <main class="container" id="main-content"></main>
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="../js/data/site.js"></script>
+  <script src="../js/data/people.js"></script>
+  <script src="../js/data/research.js"></script>
+  <script src="../js/data/tools.js"></script>
+  <script src="../js/data/publications.js"></script>
+  <script src="../js/data/news.js"></script>
+  <script src="../js/data/zh.js"></script>
+  <script src="../js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" font-family="Helvetica Neue, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr-up" viewBox="0 0 10 10" refX="5" refY="1" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 9 L 5 1 L 9 9 z" fill="#7c8b9c" />
+    </marker>
+    <marker id="arr-up-blue" viewBox="0 0 10 10" refX="5" refY="1" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 9 L 5 1 L 9 9 z" fill="#2c669e" />
+    </marker>
+    <marker id="arr-up-gold" viewBox="0 0 10 10" refX="5" refY="1" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 9 L 5 1 L 9 9 z" fill="#b48312" />
+    </marker>
+    <filter id="card-shadow" x="-4%" y="-8%" width="108%" height="122%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.06" />
+    </filter>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcfdff" />
+      <stop offset="100%" stop-color="#f8f9fb" />
+    </linearGradient>
+    <linearGradient id="band-agent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fefaf0" />
+      <stop offset="100%" stop-color="#fbf3dc" />
+    </linearGradient>
+    <linearGradient id="band-app" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f2f7fc" />
+      <stop offset="100%" stop-color="#e9f1fa" />
+    </linearGradient>
+    <linearGradient id="band-eng" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f4f6f8" />
+      <stop offset="100%" stop-color="#eceff3" />
+    </linearGradient>
+    <linearGradient id="band-alg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f7f7f7" />
+      <stop offset="100%" stop-color="#efefef" />
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="980" height="560" rx="8" fill="url(#bg-grad)" />
+  <rect x="0.75" y="0.75" width="978.5" height="558.5" rx="8" fill="none" stroke="#dde3ea" stroke-width="1.2" />
+
+  <!-- Subtle Header -->
+  <text x="490" y="37" text-anchor="middle" font-size="18.5" font-weight="600" letter-spacing="0.01em" fill="#1a222c">MChecklab Research Stack</text>
+  <text x="490" y="57" text-anchor="middle" font-size="12" fill="#5e6b78">Algorithms  →  SAT Solvers &amp; Model Checkers  →  Verification Applications  →  Agents</text>
+  <line x1="36" y1="70" x2="944" y2="70" stroke="#e4e9ef" stroke-width="1" />
+
+  <!-- ====== TIER 4: AGENT (Top) ====== -->
+  <rect x="34" y="88" width="912" height="90" rx="7" fill="url(#band-agent)" stroke="#e2cd92" stroke-width="1.2" />
+  <!-- Left Rail Label -->
+  <rect x="34" y="88" width="154" height="90" rx="7" fill="#f7ebd0" fill-opacity="0.65" />
+  <rect x="180" y="88" width="8" height="90" fill="#f7ebd0" fill-opacity="0.65" />
+  <line x1="188" y1="88" x2="188" y2="178" stroke="#e2cd92" stroke-width="1" />
+  <text x="52" y="122" font-size="10.5" font-weight="700" letter-spacing="0.09em" fill="#9a7010">LAYER 4</text>
+  <text x="52" y="143" font-size="15.5" font-weight="650" fill="#3a2c0a">Agent</text>
+  <text x="52" y="160" font-size="10.5" fill="#7c6326">Autonomy &amp; Guarding</text>
+
+  <!-- Agent Cards -->
+  <g filter="url(#card-shadow)">
+    <rect x="208" y="103" width="352" height="60" rx="5.5" fill="#ffffff" stroke="#d4af50" stroke-width="1.25" />
+    <rect x="208" y="103" width="5" height="60" rx="2.5" fill="#c9961a" />
+    <text x="386" y="129" text-anchor="middle" font-size="14" font-weight="600" fill="#1d242b">Automated Verification Agents</text>
+    <text x="386" y="149" text-anchor="middle" font-size="11.2" fill="#5e6873">Spec Synthesis · Proof Decomposition · Verifier Loop</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="576" y="103" width="350" height="60" rx="5.5" fill="#ffffff" stroke="#d4af50" stroke-width="1.25" />
+    <rect x="576" y="103" width="5" height="60" rx="2.5" fill="#c9961a" />
+    <text x="753" y="129" text-anchor="middle" font-size="14" font-weight="600" fill="#1d242b">Agent Safety</text>
+    <text x="753" y="149" text-anchor="middle" font-size="11.2" fill="#5e6873">Safety Checking · Runtime Guarding · G(safe)</text>
+  </g>
+
+  <!-- Connectors Layer 3 -> Layer 4 -->
+  <line x1="384" y1="205" x2="384" y2="180" stroke="#b48312" stroke-width="1.4" />
+  <polygon points="384,178 379.5,186 388.5,186" fill="#b48312" />
+  <line x1="751" y1="205" x2="751" y2="180" stroke="#b48312" stroke-width="1.4" />
+  <polygon points="751,178 746.5,186 755.5,186" fill="#b48312" />
+  <text x="568" y="196" text-anchor="middle" font-size="10" letter-spacing="0.04em" fill="#9a7010">VERIFY &amp; CONSTRAIN</text>
+
+  <!-- ====== TIER 3: APPLICATIONS ====== -->
+  <rect x="34" y="207" width="912" height="98" rx="7" fill="url(#band-app)" stroke="#bdd1e6" stroke-width="1.2" />
+  <rect x="34" y="207" width="154" height="98" rx="7" fill="#dfebf7" fill-opacity="0.7" />
+  <rect x="180" y="207" width="8" height="98" fill="#dfebf7" fill-opacity="0.7" />
+  <line x1="188" y1="207" x2="188" y2="305" stroke="#bdd1e6" stroke-width="1" />
+  <text x="52" y="242" font-size="10.5" font-weight="700" letter-spacing="0.09em" fill="#1f5f9c">LAYER 3</text>
+  <text x="52" y="263" font-size="15" font-weight="650" fill="#123456">Applications</text>
+  <text x="52" y="280" font-size="10.5" fill="#46688a">Real-World Verification</text>
+
+  <!-- App Cards -->
+  <g filter="url(#card-shadow)">
+    <rect x="208" y="222" width="228" height="68" rx="5.5" fill="#ffffff" stroke="#5b90c4" stroke-width="1.25" />
+    <rect x="208" y="222" width="5" height="68" rx="2.5" fill="#1f5f9c" />
+    <text x="324" y="246" text-anchor="middle" font-size="14.5" font-weight="650" fill="#1a222c">C2Btor</text>
+    <text x="324" y="264" text-anchor="middle" font-size="11.2" fill="#525f6d">C Program Verification</text>
+    <rect x="262" y="270" width="124" height="15" rx="7.5" fill="#fdf6e2" stroke="#d4a72c" stroke-width="0.9" />
+    <text x="324" y="281" text-anchor="middle" font-size="9.2" font-weight="600" fill="#8f650b">SV-COMP 2027 · #5</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="453" y="222" width="228" height="68" rx="5.5" fill="#ffffff" stroke="#5b90c4" stroke-width="1.25" />
+    <rect x="453" y="222" width="5" height="68" rx="2.5" fill="#1f5f9c" />
+    <text x="567" y="249" text-anchor="middle" font-size="14.5" font-weight="650" fill="#1a222c">SmartMC</text>
+    <text x="567" y="269" text-anchor="middle" font-size="11.2" fill="#525f6d">Smart Contract Verification</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="698" y="222" width="228" height="68" rx="5.5" fill="#ffffff" stroke="#5b90c4" stroke-width="1.25" />
+    <rect x="698" y="222" width="5" height="68" rx="2.5" fill="#1f5f9c" />
+    <text x="812" y="249" text-anchor="middle" font-size="14.5" font-weight="650" fill="#1a222c">C2Verilog</text>
+    <text x="812" y="269" text-anchor="middle" font-size="11.2" fill="#525f6d">C ↔ Verilog Equivalence</text>
+  </g>
+
+  <!-- Connectors Layer 2 -> Layer 3 -->
+  <line x1="322" y1="332" x2="322" y2="307" stroke="#2c669e" stroke-width="1.4" />
+  <polygon points="322,305 317.5,313 326.5,313" fill="#2c669e" />
+  <line x1="567" y1="332" x2="567" y2="307" stroke="#2c669e" stroke-width="1.4" />
+  <polygon points="567,305 562.5,313 571.5,313" fill="#2c669e" />
+  <line x1="812" y1="332" x2="812" y2="307" stroke="#2c669e" stroke-width="1.4" />
+  <polygon points="812,305 807.5,313 816.5,313" fill="#2c669e" />
+  <text x="445" y="323" text-anchor="middle" font-size="10" letter-spacing="0.04em" fill="#2c669e">ENCODE &amp; CHECK</text>
+
+  <!-- ====== TIER 2: SOLVERS & MODEL CHECKERS ====== -->
+  <rect x="34" y="334" width="912" height="94" rx="7" fill="url(#band-eng)" stroke="#cbd2da" stroke-width="1.2" />
+  <rect x="34" y="334" width="154" height="94" rx="7" fill="#e1e6ec" fill-opacity="0.75" />
+  <rect x="180" y="334" width="8" height="94" fill="#e1e6ec" fill-opacity="0.75" />
+  <line x1="188" y1="334" x2="188" y2="428" stroke="#cbd2da" stroke-width="1" />
+  <text x="52" y="366" font-size="10.5" font-weight="700" letter-spacing="0.09em" fill="#475569">LAYER 2</text>
+  <text x="52" y="387" font-size="14.5" font-weight="650" fill="#1e293b">Engines</text>
+  <text x="52" y="404" font-size="10.5" fill="#52606f">Solvers &amp; Checkers</text>
+
+  <!-- Engine Cards -->
+  <g filter="url(#card-shadow)">
+    <rect x="208" y="349" width="220" height="64" rx="5.5" fill="#ffffff" stroke="#7d8a97" stroke-width="1.25" />
+    <rect x="208" y="349" width="5" height="64" rx="2.5" fill="#475569" />
+    <text x="320" y="375" text-anchor="middle" font-size="14" font-weight="650" fill="#1a222c">SAT Solvers</text>
+    <text x="320" y="395" text-anchor="middle" font-size="11" fill="#596673">CDCL · Unsat Cores · Tuning</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="444" y="349" width="246" height="64" rx="5.5" fill="#ffffff" stroke="#7d8a97" stroke-width="1.25" />
+    <rect x="444" y="349" width="5" height="64" rx="2.5" fill="#475569" />
+    <text x="569" y="375" text-anchor="middle" font-size="14" font-weight="650" fill="#1a222c">Carat</text>
+    <text x="569" y="395" text-anchor="middle" font-size="11" fill="#596673">formerly SimpleCAR · BTOR2 / AIGER</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="706" y="349" width="220" height="64" rx="5.5" fill="#ffffff" stroke="#7d8a97" stroke-width="1.25" />
+    <rect x="706" y="349" width="5" height="64" rx="2.5" fill="#475569" />
+    <text x="818" y="375" text-anchor="middle" font-size="13.5" font-weight="650" fill="#1a222c">Aalta · Aaltaf · MLTLsat</text>
+    <text x="818" y="395" text-anchor="middle" font-size="11" fill="#596673">LTL · LTLf · MLTL Satisfiability</text>
+  </g>
+
+  <!-- Horizontal synergy connector SAT <-> Carat -->
+  <line x1="428" y1="381" x2="444" y2="381" stroke="#64748b" stroke-width="1.3" stroke-dasharray="2.5 2" />
+
+  <!-- Connectors Layer 1 -> Layer 2 -->
+  <line x1="320" y1="455" x2="320" y2="430" stroke="#64748b" stroke-width="1.4" />
+  <polygon points="320,428 315.5,436 324.5,436" fill="#64748b" />
+  <line x1="567" y1="455" x2="567" y2="430" stroke="#64748b" stroke-width="1.4" />
+  <polygon points="567,428 562.5,436 571.5,436" fill="#64748b" />
+  <line x1="816" y1="455" x2="816" y2="430" stroke="#64748b" stroke-width="1.4" />
+  <polygon points="816,428 811.5,436 820.5,436" fill="#64748b" />
+  <text x="444" y="446" text-anchor="middle" font-size="10" letter-spacing="0.04em" fill="#64748b">POWER</text>
+
+  <!-- ====== TIER 1: ALGORITHMIC FOUNDATIONS (Base) ====== -->
+  <rect x="34" y="457" width="912" height="84" rx="7" fill="url(#band-alg)" stroke="#d1d5db" stroke-width="1.2" />
+  <rect x="34" y="457" width="154" height="84" rx="7" fill="#e5e7eb" fill-opacity="0.7" />
+  <rect x="180" y="457" width="8" height="84" fill="#e5e7eb" fill-opacity="0.7" />
+  <line x1="188" y1="457" x2="188" y2="541" stroke="#d1d5db" stroke-width="1" />
+  <text x="52" y="486" font-size="10.5" font-weight="700" letter-spacing="0.09em" fill="#52525b">LAYER 1</text>
+  <text x="52" y="507" font-size="14.5" font-weight="650" fill="#27272a">Algorithms</text>
+  <text x="52" y="524" font-size="10.5" fill="#61616b">Theoretical Foundation</text>
+
+  <!-- Algorithm Pills -->
+  <g filter="url(#card-shadow)">
+    <rect x="208" y="476" width="166" height="46" rx="5" fill="#ffffff" stroke="#a1a1aa" stroke-width="1.15" />
+    <text x="291" y="497" text-anchor="middle" font-size="13" font-weight="600" fill="#18181b">IC3 / PDR</text>
+    <text x="291" y="513" text-anchor="middle" font-size="10.2" fill="#5e6873">Inductive Generalization</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="388" y="476" width="174" height="46" rx="5" fill="#ffffff" stroke="#a1a1aa" stroke-width="1.15" />
+    <text x="475" y="497" text-anchor="middle" font-size="13" font-weight="600" fill="#18181b">CAR</text>
+    <text x="475" y="513" text-anchor="middle" font-size="10.2" fill="#5e6873">Over / Under Approx.</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="576" y="476" width="180" height="46" rx="5" fill="#ffffff" stroke="#a1a1aa" stroke-width="1.15" />
+    <text x="666" y="497" text-anchor="middle" font-size="13" font-weight="600" fill="#18181b">Lemma Learning</text>
+    <text x="666" y="513" text-anchor="middle" font-size="10.2" fill="#5e6873">i-Good · Lemma Forest</text>
+  </g>
+  <g filter="url(#card-shadow)">
+    <rect x="770" y="476" width="156" height="46" rx="5" fill="#ffffff" stroke="#a1a1aa" stroke-width="1.15" />
+    <text x="848" y="497" text-anchor="middle" font-size="13" font-weight="600" fill="#18181b">Temporal Logics</text>
+    <text x="848" y="513" text-anchor="middle" font-size="10.2" fill="#5e6873">LTL · LTLf · MLTL</text>
+  </g>
+</svg>
