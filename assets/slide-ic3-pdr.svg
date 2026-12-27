@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" font-family="Palatino, Georgia, 'Times New Roman', serif">
+  <defs>
+    <marker id="loop-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1a1a1a" />
+    </marker>
+    <pattern id="bad-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#555555" stroke-width="1.1" />
+    </pattern>
+  </defs>
+
+  <rect width="880" height="500" fill="#ffffff" />
+
+  <!-- Title -->
+  <text x="440" y="54" text-anchor="middle" font-size="25" font-weight="bold" fill="#1a1a1a">System State Space</text>
+
+  <!-- Outer State Space Box -->
+  <rect x="160" y="88" width="560" height="360" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.8" />
+
+  <!-- Inv Region (green-equivalent muted light gray) -->
+  <path d="M 160 124 C 390 124, 592 248, 636 448 L 160 448 Z" fill="#eaeaea" stroke="#1a1a1a" stroke-width="2" />
+
+  <!-- Reach Region (blue-equivalent slightly deeper neutral gray) -->
+  <path d="M 160 198 L 414 218 L 478 448 L 160 448 Z" fill="#d5d5d5" stroke="#1a1a1a" stroke-width="2" />
+
+  <!-- Initial Region -->
+  <ellipse cx="212" cy="410" rx="34" ry="20" fill="#b8b8b8" stroke="#1a1a1a" stroke-width="1.6" />
+
+  <!-- Bad Region (crisp hatched ellipse) -->
+  <ellipse cx="622" cy="176" rx="68" ry="44" fill="url(#bad-hatch)" stroke="#1a1a1a" stroke-width="1.8" />
+
+  <!-- State Dots Grid (15 x 10 clean dots) -->
+  <g fill="#1a1a1a">
+    <circle cx="182" cy="108" r="2.2"/><circle cx="220" cy="108" r="2.2"/><circle cx="258" cy="108" r="2.2"/><circle cx="296" cy="108" r="2.2"/><circle cx="334" cy="108" r="2.2"/><circle cx="372" cy="108" r="2.2"/><circle cx="410" cy="108" r="2.2"/><circle cx="448" cy="108" r="2.2"/><circle cx="486" cy="108" r="2.2"/><circle cx="524" cy="108" r="2.2"/><circle cx="562" cy="108" r="2.2"/><circle cx="600" cy="108" r="2.2"/><circle cx="638" cy="108" r="2.2"/><circle cx="676" cy="108" r="2.2"/><circle cx="706" cy="108" r="2.2"/>
+    <circle cx="182" cy="144" r="2.2"/><circle cx="220" cy="144" r="2.2"/><circle cx="258" cy="144" r="2.2"/><circle cx="296" cy="144" r="2.2"/><circle cx="334" cy="144" r="2.2"/><circle cx="372" cy="144" r="2.2"/><circle cx="410" cy="144" r="2.2"/><circle cx="448" cy="144" r="2.2"/><circle cx="486" cy="144" r="2.2"/><circle cx="524" cy="144" r="2.2"/><circle cx="562" cy="144" r="2.2"/><circle cx="600" cy="144" r="2.2"/><circle cx="638" cy="144" r="2.2"/><circle cx="676" cy="144" r="2.2"/><circle cx="706" cy="144" r="2.2"/>
+    <circle cx="182" cy="180" r="2.2"/><circle cx="220" cy="180" r="2.2"/><circle cx="258" cy="180" r="2.2"/><circle cx="296" cy="180" r="2.2"/><circle cx="334" cy="180" r="2.2"/><circle cx="372" cy="180" r="2.2"/><circle cx="410" cy="180" r="2.2"/><circle cx="448" cy="180" r="2.2"/><circle cx="486" cy="180" r="2.2"/><circle cx="524" cy="180" r="2.2"/><circle cx="562" cy="180" r="2.2"/><circle cx="600" cy="180" r="2.2"/><circle cx="638" cy="180" r="2.2"/><circle cx="676" cy="180" r="2.2"/><circle cx="706" cy="180" r="2.2"/>
+    <circle cx="182" cy="216" r="2.2"/><circle cx="220" cy="216" r="2.2"/><circle cx="258" cy="216" r="2.2"/><circle cx="296" cy="216" r="2.2"/><circle cx="334" cy="216" r="2.2"/><circle cx="372" cy="216" r="2.2"/><circle cx="410" cy="216" r="2.2"/><circle cx="448" cy="216" r="2.2"/><circle cx="486" cy="216" r="2.2"/><circle cx="524" cy="216" r="2.2"/><circle cx="562" cy="216" r="2.2"/><circle cx="600" cy="216" r="2.2"/><circle cx="638" cy="216" r="2.2"/><circle cx="676" cy="216" r="2.2"/><circle cx="706" cy="216" r="2.2"/>
+    <circle cx="182" cy="252" r="2.2"/><circle cx="220" cy="252" r="2.2"/><circle cx="258" cy="252" r="2.2"/><circle cx="296" cy="252" r="2.2"/><circle cx="334" cy="252" r="2.2"/><circle cx="372" cy="252" r="2.2"/><circle cx="410" cy="252" r="2.2"/><circle cx="448" cy="252" r="2.2"/><circle cx="486" cy="252" r="2.2"/><circle cx="524" cy="252" r="2.2"/><circle cx="562" cy="252" r="2.2"/><circle cx="600" cy="252" r="2.2"/><circle cx="638" cy="252" r="2.2"/><circle cx="676" cy="252" r="2.2"/><circle cx="706" cy="252" r="2.2"/>
+    <circle cx="182" cy="288" r="2.2"/><circle cx="220" cy="288" r="2.2"/><circle cx="258" cy="288" r="2.2"/><circle cx="296" cy="288" r="2.2"/><circle cx="334" cy="288" r="2.2"/><circle cx="372" cy="288" r="2.2"/><circle cx="410" cy="288" r="2.2"/><circle cx="448" cy="288" r="2.2"/><circle cx="486" cy="288" r="2.2"/><circle cx="524" cy="288" r="2.2"/><circle cx="562" cy="288" r="2.2"/><circle cx="600" cy="288" r="2.2"/><circle cx="638" cy="288" r="2.2"/><circle cx="676" cy="288" r="2.2"/><circle cx="706" cy="288" r="2.2"/>
+    <circle cx="182" cy="324" r="2.2"/><circle cx="220" cy="324" r="2.2"/><circle cx="258" cy="324" r="2.2"/><circle cx="296" cy="324" r="2.2"/><circle cx="334" cy="324" r="2.2"/><circle cx="372" cy="324" r="2.2"/><circle cx="410" cy="324" r="2.2"/><circle cx="448" cy="324" r="2.2"/><circle cx="486" cy="324" r="2.2"/><circle cx="524" cy="324" r="2.2"/><circle cx="562" cy="324" r="2.2"/><circle cx="600" cy="324" r="2.2"/><circle cx="638" cy="324" r="2.2"/><circle cx="676" cy="324" r="2.2"/><circle cx="706" cy="324" r="2.2"/>
+    <circle cx="182" cy="360" r="2.2"/><circle cx="220" cy="360" r="2.2"/><circle cx="258" cy="360" r="2.2"/><circle cx="296" cy="360" r="2.2"/><circle cx="334" cy="360" r="2.2"/><circle cx="372" cy="360" r="2.2"/><circle cx="410" cy="360" r="2.2"/><circle cx="448" cy="360" r="2.2"/><circle cx="486" cy="360" r="2.2"/><circle cx="524" cy="360" r="2.2"/><circle cx="562" cy="360" r="2.2"/><circle cx="600" cy="360" r="2.2"/><circle cx="638" cy="360" r="2.2"/><circle cx="676" cy="360" r="2.2"/><circle cx="706" cy="360" r="2.2"/>
+    <circle cx="182" cy="396" r="2.2"/><circle cx="220" cy="396" r="2.2"/><circle cx="258" cy="396" r="2.2"/><circle cx="296" cy="396" r="2.2"/><circle cx="334" cy="396" r="2.2"/><circle cx="372" cy="396" r="2.2"/><circle cx="410" cy="396" r="2.2"/><circle cx="448" cy="396" r="2.2"/><circle cx="486" cy="396" r="2.2"/><circle cx="524" cy="396" r="2.2"/><circle cx="562" cy="396" r="2.2"/><circle cx="600" cy="396" r="2.2"/><circle cx="638" cy="396" r="2.2"/><circle cx="676" cy="396" r="2.2"/><circle cx="706" cy="396" r="2.2"/>
+    <circle cx="182" cy="432" r="2.2"/><circle cx="220" cy="432" r="2.2"/><circle cx="258" cy="432" r="2.2"/><circle cx="296" cy="432" r="2.2"/><circle cx="334" cy="432" r="2.2"/><circle cx="372" cy="432" r="2.2"/><circle cx="410" cy="432" r="2.2"/><circle cx="448" cy="432" r="2.2"/><circle cx="486" cy="432" r="2.2"/><circle cx="524" cy="432" r="2.2"/><circle cx="562" cy="432" r="2.2"/><circle cx="600" cy="432" r="2.2"/><circle cx="638" cy="432" r="2.2"/><circle cx="676" cy="432" r="2.2"/><circle cx="706" cy="432" r="2.2"/>
+  </g>
+
+  <!-- Self-loop arrows (inductiveness inside Reach and Inv) -->
+  <path d="M 358 344 C 412 366, 424 272, 362 272" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#loop-arr)" />
+  <path d="M 526 392 C 584 414, 594 294, 526 298" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#loop-arr)" />
+
+  <!-- Labels (clean white halo behind text for crisp legibility over dots) -->
+  <rect x="190" y="142" width="54" height="32" fill="#eaeaea" />
+  <text x="217" y="166" text-anchor="middle" font-size="23" font-style="italic" font-weight="bold" fill="#1a1a1a">Inv</text>
+
+  <rect x="188" y="226" width="90" height="32" fill="#d5d5d5" />
+  <text x="233" y="250" text-anchor="middle" font-size="23" font-style="italic" font-weight="bold" fill="#1a1a1a">Reach</text>
+
+  <text x="142" y="418" text-anchor="end" font-size="23" font-style="italic" font-weight="bold" fill="#1a1a1a">Initial</text>
+  <text x="742" y="185" text-anchor="start" font-size="24" font-style="italic" font-weight="bold" fill="#1a1a1a">Bad</text>
+
+  <!-- Bottom crisp formal invariant condition -->
+  <text x="440" y="480" text-anchor="middle" font-size="14.5" font-style="italic" fill="#333333">Initial &#x2286; Reach &#x2286; Inv,   T(Inv) &#x2286; Inv,   Inv &#x2229; Bad = &#x2205;</text>
+</svg>

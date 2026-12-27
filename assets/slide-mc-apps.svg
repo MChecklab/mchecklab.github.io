@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" font-family="Palatino, Georgia, 'Times New Roman', serif">
+  <defs>
+    <marker id="tk-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1a1a1a" />
+    </marker>
+  </defs>
+
+  <rect width="880" height="440" fill="#ffffff" />
+
+  <!-- Column 1: Plain TikZ boxes -->
+  <rect x="64" y="84" width="212" height="68" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5" />
+  <text x="170" y="114" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a1a">C Program</text>
+  <text x="170" y="136" text-anchor="middle" font-size="13.5" font-style="italic" fill="#444444">C2Btor</text>
+
+  <rect x="64" y="186" width="212" height="68" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5" />
+  <text x="170" y="216" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a1a">Smart Contract</text>
+  <text x="170" y="238" text-anchor="middle" font-size="13.5" font-style="italic" fill="#444444">SmartMC</text>
+
+  <rect x="64" y="288" width="212" height="68" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5" />
+  <text x="170" y="318" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a1a1a">C &#x2194; Verilog</text>
+  <text x="170" y="340" text-anchor="middle" font-size="13.5" font-style="italic" fill="#444444">C2Verilog</text>
+
+  <!-- Plain orthogonal arrows -->
+  <path d="M 276 118 L 340 118 L 340 192 L 396 192" fill="none" stroke="#1a1a1a" stroke-width="1.35" marker-end="url(#tk-arr)" />
+  <line x1="276" y1="220" x2="396" y2="220" stroke="#1a1a1a" stroke-width="1.35" marker-end="url(#tk-arr)" />
+  <path d="M 276 322 L 340 322 L 340 248 L 396 248" fill="none" stroke="#1a1a1a" stroke-width="1.35" marker-end="url(#tk-arr)" />
+
+  <!-- Column 2: Model Checker (plain sharp rectangle) -->
+  <rect x="404" y="154" width="210" height="132" fill="#f3f3f3" stroke="#1a1a1a" stroke-width="1.7" />
+  <text x="509" y="206" text-anchor="middle" font-size="18.5" font-weight="bold" fill="#1a1a1a">Model Checker</text>
+  <text x="509" y="232" text-anchor="middle" font-size="13" fill="#333333">IC3 / PDR &#x00B7; CAR &#x00B7; BMC</text>
+  <text x="509" y="254" text-anchor="middle" font-size="12.5" font-style="italic" fill="#555555">BTOR2 / AIGER</text>
+
+  <!-- Output arrows -->
+  <path d="M 614 196 L 672 196 L 672 152 L 704 152" fill="none" stroke="#1a1a1a" stroke-width="1.35" marker-end="url(#tk-arr)" />
+  <text x="664" y="142" text-anchor="middle" font-size="11.5" font-style="italic" fill="#222222">UNSAT</text>
+
+  <path d="M 614 244 L 672 244 L 672 288 L 704 288" fill="none" stroke="#1a1a1a" stroke-width="1.35" marker-end="url(#tk-arr)" />
+  <text x="664" y="308" text-anchor="middle" font-size="11.5" font-style="italic" fill="#222222">SAT</text>
+
+  <!-- Column 3: Outcomes -->
+  <rect x="712" y="122" width="110" height="60" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5" />
+  <text x="767" y="158" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a1a1a">SAFE</text>
+
+  <rect x="712" y="258" width="110" height="60" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.5" />
+  <text x="767" y="294" text-anchor="middle" font-size="16" font-weight="bold" fill="#1a1a1a">BUG</text>
+</svg>

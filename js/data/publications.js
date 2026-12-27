@@ -47,19 +47,40 @@ window.SITE_DATA.publications = [
   },
   {
     year: 2025,
-    title: "Diagnosing Performance Differences in Model Checkers",
+    title: "Diagnosing Performance Differences in Model Checkers via Runtime-Guided Problem Generation",
     authors: "Yibo Dong, Yicong Xu, Wenjing Deng, Yu Chen, Xiaoyu Zhang, Jianwen Li, Chengyu Zhang, Geguang Pu",
     venue: "ASE 2025",
     category: "model-checking",
     links: [
+      { label: "PDF", url: "https://yibodong.tech/assets/pdf/ASE25.pdf" },
+      { label: "Artifact", url: "https://zenodo.org/records/16948503" },
       { label: "DOI", url: "https://doi.org/10.1109/ASE63991.2025.00019" }
     ],
     bibtex: `@inproceedings{dong2025diagnosing,
-  title     = {Diagnosing Performance Differences in Model Checkers},
+  title     = {Diagnosing Performance Differences in Model Checkers via Runtime-Guided Problem Generation},
   author    = {Dong, Yibo and Xu, Yicong and Deng, Wenjing and Chen, Yu and Zhang, Xiaoyu and Li, Jianwen and Zhang, Chengyu and Pu, Geguang},
   booktitle = {ASE},
   year      = {2025},
   doi       = {10.1109/ASE63991.2025.00019}
+}`
+  },
+  {
+    year: 2025,
+    title: "Unleash the Hidden Power of CAR-Based Model Checking Through Dynamic Traversal",
+    authors: "Yibo Dong, Yu Chen, Jianwen Li, Geguang Pu",
+    venue: "TASE 2025",
+    category: "model-checking",
+    links: [
+      { label: "PDF", url: "https://yibodong.tech/assets/pdf/TASE25.pdf" },
+      { label: "Artifact", url: "https://doi.org/10.5281/zenodo.15165732" },
+      { label: "DOI", url: "https://doi.org/10.1007/978-3-031-98208-8_22" }
+    ],
+    bibtex: `@inproceedings{dong2025unleash,
+  title     = {Unleash the Hidden Power of CAR-Based Model Checking Through Dynamic Traversal},
+  author    = {Dong, Yibo and Chen, Yu and Li, Jianwen and Pu, Geguang},
+  booktitle = {TASE},
+  year      = {2025},
+  doi       = {10.1007/978-3-031-98208-8_22}
 }`
   },
   {
@@ -69,6 +90,8 @@ window.SITE_DATA.publications = [
     venue: "SPIN 2025, pp. 88–105",
     category: "model-checking",
     links: [
+      { label: "PDF", url: "https://yibodong.tech/assets/pdf/SPIN25.pdf" },
+      { label: "Artifact", url: "https://zenodo.org/records/15227232" },
       { label: "DOI", url: "https://doi.org/10.1007/978-3-032-06847-7_5" }
     ],
     bibtex: `@inproceedings{dong2025accelerating,
@@ -116,6 +139,45 @@ window.SITE_DATA.publications = [
   pages     = {234--254},
   year      = {2024},
   doi       = {10.1007/978-3-031-65627-9_12}
+}`
+  },
+  {
+    year: 2023,
+    title: "LightF3: A Lightweight Fully-Process Formal Framework for Automated Verifying Railway Interlocking Systems",
+    authors: "Yibo Dong, Xiaoyu Zhang, Yicong Xu, Chang Cai, Yu Chen, Weikai Miao, Jianwen Li, Geguang Pu",
+    venue: "ESEC/FSE 2023, pp. 1914–1925",
+    category: "model-checking",
+    links: [
+      { label: "PDF", url: "https://yibodong.tech/assets/pdf/FSE23.pdf" },
+      { label: "DOI", url: "https://doi.org/10.1145/3611643.3613874" }
+    ],
+    bibtex: `@inproceedings{dong2023lightf3,
+  title     = {LightF3: A Lightweight Fully-Process Formal Framework for Automated Verifying Railway Interlocking Systems},
+  author    = {Dong, Yibo and Zhang, Xiaoyu and Xu, Yicong and Cai, Chang and Chen, Yu and Miao, Weikai and Li, Jianwen and Pu, Geguang},
+  booktitle = {ESEC/FSE},
+  pages     = {1914--1925},
+  year      = {2023},
+  doi       = {10.1145/3611643.3613874}
+}`
+  },
+  {
+    year: 2023,
+    title: "Accelerate Safety Model Checking Based on Complementary Approximate Reachability",
+    authors: "Xiaoyu Zhang, Shengping Xiao, Yechuan Xia, Jianwen Li, Mingsong Chen, Geguang Pu",
+    venue: "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems (TCAD), 42(9): 3105–3117, 2023",
+    category: "model-checking",
+    links: [
+      { label: "DOI", url: "https://doi.org/10.1109/TCAD.2023.3236272" }
+    ],
+    bibtex: `@article{zhang2023accelerate,
+  title   = {Accelerate Safety Model Checking Based on Complementary Approximate Reachability},
+  author  = {Zhang, Xiaoyu and Xiao, Shengping and Xia, Yechuan and Li, Jianwen and Chen, Mingsong and Pu, Geguang},
+  journal = {IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems},
+  volume  = {42},
+  number  = {9},
+  pages   = {3105--3117},
+  year    = {2023},
+  doi     = {10.1109/TCAD.2023.3236272}
 }`
   },
   {

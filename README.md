@@ -9,7 +9,7 @@ Clean academic lab homepage inspired by [allanlab.org](https://www.allanlab.org/
 ├── .nojekyll                  # Disable Jekyll on GitHub Pages
 ├── index.html                 # Homepage (equal-height intro + carousel + News | Directions, Highlights, People)
 ├── people.html                # Faculty, Postdoc, Ph.D., Master, Alumni (with modal profile details)
-├── research.html              # 4-layer research stack diagram + structured tiers
+├── research.html              # Four illustrated research directions
 ├── artifacts.html             # Flagship tools (with awards) + Other tools
 ├── publications.html          # Year-grouped publications with filters, PDF/DOI/Artifact links & BibTeX
 ├── others.html                # Collaboration & Open Positions (TBD), Teaching, full News archive
@@ -18,15 +18,15 @@ Clean academic lab homepage inspired by [allanlab.org](https://www.allanlab.org/
 │   ├── c2btor.html
 │   ├── smartmc.html
 │   └── agent-verifier.html
-├── assets/                    # ECNU logo, SVGs, illustrations, member avatars
+├── assets/                    # MChecklab wordmark, ECNU logo, research illustrations, member avatars
 ├── css/
 │   └── style.css
 └── js/
     ├── site.js                # Shared renderer, dark mode, language toggle, carousel, modal
     └── data/                  # Modular content files (edit only the file you need to avoid PR conflicts!)
-        ├── site.js            # Brand, nav, homepage slides/directions/highlights, Others
+        ├── site.js            # Brand, nav, homepage highlights, Others
         ├── people.js          # Faculty, Postdocs, Ph.D., Master, Alumni
-        ├── research.js        # 4-layer research stack
+        ├── research.js        # Homepage slides, direction links and Research page
         ├── tools.js           # Flagship tools (awards, overview, updates) & Other tools
         ├── publications.js    # Publications & categories
         ├── news.js            # News & announcements

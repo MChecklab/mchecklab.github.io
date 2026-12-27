@@ -16,10 +16,8 @@ window.SITE_DATA.flagshipTools = [
     ],
     paperLinks: [
       { label: "TCAD 2026", url: "https://github.com/youyusama/Carat" },
-      { label: "ASE 2025", url: "https://doi.org/10.1109/ASE63991.2025.00019" },
-      { label: "SPIN 2025", url: "https://doi.org/10.1007/978-3-032-06847-7_5" },
-      { label: "TCAD 2025", url: "https://arxiv.org/pdf/2411.00026" },
       { label: "CAV 2024", url: "https://doi.org/10.1007/978-3-031-65627-9_12" },
+      { label: "TCAD 2023", url: "https://doi.org/10.1109/TCAD.2023.3236272" },
       { label: "CAV 2023", url: "https://doi.org/10.1007/978-3-031-37703-7_14" },
       { label: "CAV 2018", url: "https://doi.org/10.1007/978-3-319-96142-2_5" },
       { label: "ICCAD 2017", url: "https://arxiv.org/pdf/1611.04946" }
@@ -75,31 +73,17 @@ window.SITE_DATA.flagshipTools = [
         links: [{ label: "Artifact", url: "https://github.com/youyusama/Carat" }]
       },
       {
-        title: "Diagnosing Performance Differences in Model Checkers",
-        meta: "Y. Dong, Y. Xu, W. Deng, Y. Chen, X. Zhang, J. Li, C. Zhang, G. Pu — ASE 2025",
-        links: [{ label: "DOI", url: "https://doi.org/10.1109/ASE63991.2025.00019" }]
-      },
-      {
-        title: "Accelerating CAR-Based Model-Checking with Multiple Unsatisfiable Cores",
-        meta: "Y. Dong, X. Wu, J. Li, G. Pu, O. Strichman — SPIN 2025",
-        links: [{ label: "DOI", url: "https://doi.org/10.1007/978-3-032-06847-7_5" }]
-      },
-      {
-        title: "Revisiting Assumptions Ordering in CAR-Based Model Checking",
-        meta: "Y. Dong, Y. Chen, J. Li, G. Pu, O. Strichman — IEEE TCAD 2025",
-        links: [
-          { label: "PDF", url: "https://arxiv.org/pdf/2411.00026" },
-          { label: "arXiv", url: "https://arxiv.org/abs/2411.00026" },
-          { label: "DOI", url: "https://doi.org/10.1109/TCAD.2025.3551658" }
-        ]
-      },
-      {
         title: "Avoiding the Shoals – A New Approach to Liveness Checking",
         meta: "Y. Xia, A. Cimatti, A. Griggio, J. Li — CAV 2024",
         links: [
           { label: "DOI", url: "https://doi.org/10.1007/978-3-031-65627-9_12" },
           { label: "Artifact", url: "https://zenodo.org/records/10949826" }
         ]
+      },
+      {
+        title: "Accelerate Safety Model Checking Based on Complementary Approximate Reachability",
+        meta: "X. Zhang, S. Xiao, Y. Xia, J. Li, M. Chen, G. Pu — IEEE TCAD 2023",
+        links: [{ label: "DOI", url: "https://doi.org/10.1109/TCAD.2023.3236272" }]
       },
       {
         title: "Searching for i-Good Lemmas to Accelerate Safety Model Checking",

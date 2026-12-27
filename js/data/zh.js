@@ -17,20 +17,12 @@ window.ZH_I18N = {
     affiliation: "华东师范大学 · 软件工程学院",
     universityAlt: "华东师范大学",
     introParagraphs: [
-      "华东师范大学软件工程学院 · 蒲戈光教授、李建文教授课题组。"
+      "我们是{university}软件工程学院的形式化验证研究团队，由蒲戈光教授和李建文教授共同带领。",
+      "我们的第一个目标是**让形式化验证像编译一样普及**。每次修改程序或电路后，工程师都应能得到一份系统满足规约的证明，或一个可复现的反例。第二个目标是**为自主智能体提供可证明的安全保障**。即使智能体改变计划，或以设计者未曾预料的方式组合使用多种工具，我们也希望能证明它不会越权。",
+      "为此，我们研究 IC3/PDR 等模型检查算法，开发 SAT 求解器和自动化验证工具，让验证器能在更短的时间内处理更大规模的系统。"
     ],
     recruitmentCallout: "目前招生/招聘信息为 TBD，欢迎学术与产业合作",
-    recruitmentLinkText: "（查看详情）",
-    slideCaptions: {
-      "MChecklab Research Architecture — Foundations, Core Engines & Applications":
-        "MChecklab 研究架构 — 理论基础、核心引擎与应用方向",
-      "Model Checking — IC3/PDR & Complementary Approximate Reachability (CAR)":
-        "模型检测 — IC3/PDR 与互补近似可达性（CAR）",
-      "Safety Model Checking — IC3/PDR & Complementary Approximate Reachability (CAR)":
-        "安全性模型检测 — IC3/PDR 与互补近似可达性（CAR）",
-      "Agent Safety — Formal Checking & Runtime Guarding for Autonomous Agents":
-        "智能体安全 — 面向自主智能体的形式化检查与运行时防护"
-    }
+    recruitmentLinkText: "（查看详情）"
   },
 
   ui: {
@@ -49,26 +41,12 @@ window.ZH_I18N = {
       "MChecklab 开发的开源验证工具与模型检测器。核心工具均设有独立专题页，用于展示架构、获奖成果与定期进展。",
     "Flagship Tools": "核心工具",
     "Research Directions": "研究方向",
-    "Model Checking Algorithms": "模型检查算法",
-    "IC3/PDR, CAR (Complementary Approximate Reachability), SAT solvers, and model checking tools.":
-      "IC3/PDR、CAR（互补近似算法）、SAT 求解器与模型检查工具。",
-    "Model Checking Applications": "模型检查应用",
-    "C2Btor (C verification), SmartMC (smart contracts), and C2Verilog (C ↔ Verilog equivalence).":
-      "C2Btor（C 验证）、SmartMC（智能合约验证）与 C2Verilog（C 和 Verilog 等价性验证）。",
-    Agent: "Agent",
-    "Automated verification and agent safety.": "自动验证和 Agent 安全。",
+    "Fig.": "图",
+    "Previous illustration": "上一张插图",
+    "Next illustration": "下一张插图",
     "Core Tools": "核心工具",
     "Carat · C2Btor · SmartMC · C2Verilog · Verification Agent":
       "Carat · C2Btor · SmartMC · C2Verilog · 验证智能体",
-    "MChecklab focuses on three closely connected research directions:":
-      "MChecklab 重点围绕以下三个紧密关联的研究方向展开：",
-    "We design core SAT-based verification algorithms and engines, including IC3/PDR, CAR (Complementary Approximate Reachability), SAT solver optimizations, and model checking tools such as Carat (formerly SimpleCAR), Aalta, Aaltaf, and MLTLsat.":
-      "研究基于 SAT 的核心验证算法与引擎，涵盖 IC3/PDR、CAR（互补近似算法）、SAT 求解器优化，以及 Carat（原 SimpleCAR）、Aalta、Aaltaf、MLTLsat 等模型检查工具。",
-    "We apply model checking to practical software and hardware verification tasks: C2Btor (C program verification), SmartMC (smart contract verification), and C2Verilog (equivalence verification between C and Verilog).":
-      "将模型检查应用于实际的软硬件验证任务：C2Btor（C 验证工具）、SmartMC（智能合约验证工具）和 C2Verilog（C 和 Verilog 的等价性验证）。",
-    "Agent: Automated Verification & Agent Safety": "Agent：自动验证与 Agent 安全",
-    "We explore combining autonomous/LLM-based agents with formal verification tools to automate specification and proving, while ensuring verifiable safety guarantees for agents during planning, tool use, and execution.":
-      "探索将自主/大模型智能体与形式化验证工具结合，实现自动验证；同时保障智能体在规划、工具调用和执行过程中的可验证安全性。",
     "Equivalence verification tool between C programs and Verilog hardware designs.":
       "C 和 Verilog 的等价性验证工具。",
     "IC3/PDR, CAR, LTL/LTLf reasoning, diagnostics & hardware/software applications.":
@@ -120,40 +98,49 @@ window.ZH_I18N = {
   },
 
   strings: {
-    "MChecklab builds a unified verification stack from core algorithms to automated agents.":
-      "MChecklab 构建了从基础算法、求解器与模型检查器，到技术应用与 Agent 的统一验证研究体系。",
-    "MChecklab four-layer research stack.": "MChecklab 四层研究体系结构图。",
-    Foundation: "基础层",
-    Algorithms: "算法基础",
-    "Core proof and bug-finding algorithms that power our solvers and checkers.":
-      "支撑求解器与模型检查器的核心证明与反例查找算法。",
+    "Model Checking Algorithms": "模型检查算法",
+    "Model Checking Algorithms (IC3/PDR, CAR)": "IC3/PDR、CAR 等模型检查算法",
+    "We improve IC3/PDR and CAR to prove safety and find counterexamples faster.":
+      "改进 IC3/PDR 和 CAR 算法，加快安全性证明和反例查找。",
+    "A compass draws a boundary around reachable states, leaving the error state outside.":
+      "圆规画出的红线将可达状态圈在里面，将错误状态留在外面。",
     "Inductive generalization": "归纳泛化",
-    "Complementary approximate reachability": "互补近似可达性算法",
+    "Complementary approximate reachability": "互补近似可达性",
     "Lemma Learning": "引理学习",
     "i-Good lemmas, Lemma Forest": "i-Good 引理、Lemma Forest",
-    "Temporal Logics": "时序逻辑",
-    Engines: "引擎层",
-    "SAT Solvers & Model Checkers": "SAT 求解器与模型检查器",
-    "High-performance reasoning engines implementing our core algorithms.":
-      "将核心算法工程化落地的高性能推理与验证引擎。",
+
+    "Model Checking Applications": "模型检查应用",
+    "We verify C programs and smart contracts, and check whether C and Verilog designs are equivalent.":
+      "验证 C 程序和智能合约的安全性，检查 C 程序与 Verilog 设计是否等价。",
+    "A magnifying glass reveals a bug on a path from source code to a chip.":
+      "一条红线从源代码延伸到芯片，放大镜下的甲虫代表程序缺陷。",
+    "C program verification · SV-COMP 2027 #5": "C 程序验证 · SV-COMP 2027 第 5 名",
+    "Smart contract verification": "智能合约验证",
+    "C ↔ Verilog equivalence": "C 与 Verilog 等价性验证",
+
     "SAT Solvers": "SAT 求解器",
-    "CDCL, unsat cores & heuristics": "CDCL、不可满足核与启发式优化",
-    "formerly SimpleCAR · BTOR2 / AIGER": "原 SimpleCAR · 支持 BTOR2 / AIGER",
-    "Temporal logic satisfiability": "时序逻辑可满足性检查",
-    Applications: "应用层",
-    "Verification Applications": "技术应用",
-    "Applying model checking engines to real-world software, contracts, and hardware.":
-      "将模型检查引擎应用于软件程序、智能合约与硬件等价性验证。",
-    "C verification · 🏆 SV-COMP 2027 #5": "C 验证工具 · 🏆 SV-COMP 2027 第 5 名",
-    "Smart contract verification": "智能合约验证工具",
-    "C ↔ Verilog equivalence": "C 和 Verilog 等价性验证",
-    "Automated Verification & Agent Safety": "自动验证与 Agent 安全",
-    "Bridging AI agents with formal tools for higher automation and verifiable safety.":
-      "将 AI 智能体与形式化工具结合，提升自动化验证能力并保障可验证安全性。",
+    "We study how SAT solvers choose variables and learn from conflicts to narrow the search.":
+      "研究 SAT 求解器如何选择分支变量、从冲突中学习子句，缩小搜索范围。",
+    "A red path through a branching search tree leads to a satisfying assignment.":
+      "红线沿搜索树的一条分支到达满足公式的赋值。",
+    "Conflict-driven clause learning": "冲突驱动的子句学习",
+    Search: "搜索",
+    "Branching heuristics and unsatisfiable cores": "分支启发式与不可满足核",
+    "Satisfiability of LTL, LTLf and MLTL formulas": "LTL、LTLf 与 MLTL 公式的可满足性检查",
+
+    "Agent Safety": "智能体安全（Agent Safety）",
+    "A robot submits actions to a safety gate. A mechanical arm removes the rejected action.":
+      "机器人将动作卡片送入安全检查门，机械臂挑出不符合安全规则的动作。",
+    "We check agents’ plans and tool calls against safety rules before and during execution.":
+      "在执行前检查智能体的计划，在执行时检查工具调用是否符合安全规则。",
+    Planning: "规划",
+    "Checking proposed actions against formal specifications": "检查拟执行的动作是否符合形式化规约",
+    "Tool use": "工具调用",
+    "Runtime monitoring and enforcement of safety rules": "运行时监控与安全规则执行",
     "Automated Verification": "自动验证",
-    "Spec synthesis & proof loops": "规约生成与验证闭环",
-    "Safety checking & runtime guarding": "安全性检查与运行时防护",
+    "Specification synthesis and proof search": "规约综合与证明搜索",
     "Verification Agent": "验证智能体",
+
     // Research page
     "Our goal is to design scalable automated verification algorithms and apply formal methods to both classical systems and modern AI agents.":
       "我们的目标是设计可扩展的自动化验证算法，并将形式化方法应用于传统软硬件系统与现代 AI 智能体。",
@@ -167,7 +154,6 @@ window.ZH_I18N = {
     "Model Checking (Applications & Diagnostics)": "模型检测（应用与诊断）",
     "We study runtime-guided problem generation to diagnose performance differences across model checkers, and apply formal verification to hardware designs, safety-critical control systems, C programs, and smart contracts.":
       "我们研究基于运行时引导的问题生成方法以诊断不同模型检测器之间的性能差异，并将形式化验证应用于硬件设计、安全关键控制系统、C 程序以及智能合约。",
-    "Agent Safety": "智能体安全（Agent Safety）",
     "We explore formal specifications, static checks, and runtime monitoring for autonomous and LLM-based agents. The aim is to detect unsafe plans, constrain tool use, and provide verifiable safety guarantees during execution.":
       "我们探索面向自主智能体与大模型智能体的形式化规约、静态检查与运行时监控方法，目标是在规划、工具调用与执行过程中发现不安全行为并提供可验证的安全保障。",
     "… and more.": "……以及更多方向。",
@@ -292,6 +278,18 @@ window.ZH_I18N = {
       "博士后，华东师范大学软件工程学院",
     "Ph.D. Student, School of Software Engineering, ECNU":
       "博士研究生，华东师范大学软件工程学院",
+    "Formal methods, model checking, automated software testing, software modeling, requirement engineering, and trustworthy AI.":
+      "形式化方法、模型检测、自动化软件测试、软件建模、需求工程与可信人工智能。",
+    "He received his B.S. in Mathematics from Wuhan University (2000) and his Ph.D. in Mathematics from Peking University (2005). He serves as Co-Editor-in-Chief of Software Engineering Nexus and actively collaborates with industry on formal verification and testing toolchains.":
+      "2000 年获武汉大学数学学士学位，2005 年获北京大学数学博士学位。担任《Software Engineering Nexus》共同主编，并与产业界在形式化验证与测试工具链上保持紧密合作。",
+    "Automatic formal verification, model checking, temporal logics, and automata theory (notably IC3/PDR, CAR, LTL/LTLf satisfiability and synthesis).":
+      "自动化形式化验证、模型检测、时序逻辑与自动机理论（尤其是 IC3/PDR、CAR、LTL/LTLf 可满足性检查与综合）。",
+    "Prior to joining ECNU, he was a postdoctoral researcher at Rice University and Iowa State University.":
+      "加入华东师范大学前，曾任莱斯大学与爱荷华州立大学博士后研究员。",
+    "Hardware model checking, IC3/PDR, lemma generation (i-good lemmas, Lemma Forest), and liveness checking.":
+      "硬件模型检测、IC3/PDR、引理生成（i-good 引理、Lemma Forest）与活性检测。",
+    "Maintainer of the Carat model checker.":
+      "Carat 模型检测器维护者。",
     "Research interests include formal methods, model checking, automated software testing, software modeling, requirement engineering, and trustworthy AI. He received his B.S. in Mathematics from Wuhan University (2000) and his Ph.D. in Mathematics from Peking University (2005). He serves as Co-Editor-in-Chief of Software Engineering Nexus and actively collaborates with industry on formal verification and testing toolchains.":
       "研究方向包括形式化方法、模型检测、自动化软件测试、软件建模、需求工程与可信人工智能。2000 年获武汉大学数学学士学位，2005 年获北京大学数学博士学位。担任《Software Engineering Nexus》共同主编，并与产业界在形式化验证与测试工具链上保持紧密合作。",
     "Research interests include automatic formal verification, model checking, temporal logics, and automata theory (notably IC3/PDR, CAR, LTL/LTLf satisfiability and synthesis). Prior to joining ECNU, he was a postdoctoral researcher at Rice University and Iowa State University.":
@@ -302,12 +300,17 @@ window.ZH_I18N = {
       "《Lemma Forest: Active Learning for IC3》（IEEE TCAD 2026）合作作者，更多个人介绍待补充。",
     "Co-author of C2Btor (SV-COMP 2027) and Lemma Forest (IEEE TCAD 2026). Profile details to be updated.":
       "C2Btor（SV-COMP 2027）与《Lemma Forest》（IEEE TCAD 2026）合作作者，更多个人介绍待补充。",
-    "Lead developer and maintainer of C2Btor (5th place in C.ReachSafety at SV-COMP 2027). Profile details to be updated.":
-      "C2Btor（SV-COMP 2027 C.ReachSafety 第 5 名）主要开发与维护者，更多个人介绍待补充。",
+    "Model checking techniques (program verification), Agent Safety.":
+      "模型检查技术（程序验证）、Agent Safety。",
     "Profile details to be updated.": "更多个人介绍待补充。",
     "Click a photo or name to view details. Edit js/data.js to update member entries.":
       "点击头像或姓名查看详细介绍；编辑 js/data.js 可更新成员信息。",
     Close: "关闭",
+    Name: "姓名",
+    Role: "身份",
+    "E-mail": "邮箱",
+    "Research Area": "研究方向",
+    Bio: "简介",
     "Professor and Executive Dean, School of Software Engineering, ECNU": "教授、执行院长，华东师范大学软件工程学院",
     "Research interests: formal methods, model checking, automated software testing, software modeling, requirement engineering, and trustworthy AI. Received his Ph.D. from Peking University (2005).":
       "研究方向：形式化方法、模型检测、自动化软件测试、软件建模、需求工程与可信人工智能。2005 年获北京大学博士学位。",

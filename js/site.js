@@ -29,6 +29,10 @@
     return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
 
+  function formatEmail(email) {
+    return String(email || "").replace(/@/g, "##");
+  }
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
@@ -119,7 +123,8 @@
       <div class="container header-inner">
         <a class="brand" href="${escapeHtml(resolvePath("index.html"))}" title="${escapeHtml(
           labName
-        )}">${escapeHtml(data.meta.brand)}</a>
+        )}"><img src="${escapeHtml(resolvePath(data.meta.wordmark))}"
+          alt="${escapeHtml(data.meta.brand)}" width="634" height="108" /></a>
         <div class="header-right">
           <nav class="site-nav" id="site-nav" aria-label="Primary">${navLinks}</nav>
           <div class="controls">
@@ -182,54 +187,46 @@
     )} ${escapeHtml(data.meta.brand)}${sep}${escapeHtml(
       tr("Static template inspired by")
     )} <a href="https://www.allanlab.org/" target="_blank" rel="noopener noreferrer">Allan Lab</a>.</p>
+        <p><a href="https://github.com/MChecklab" target="_blank" rel="noopener noreferrer">GitHub Organization (MChecklab)</a> &middot; <a href="https://github.com/MChecklab/mchecklab.github.io" target="_blank" rel="noopener noreferrer">Site Repository</a></p>
       </div>
     `;
   }
 
   let carouselTimer = null;
 
-  function renderCarousel(slides) {
-    if (!slides || !slides.length) return "";
-    const items = slides
-      .map((s, i) => {
-        const caption =
-          currentLang === "zh" && zh.meta.slideCaptions && zh.meta.slideCaptions[s.caption]
-            ? zh.meta.slideCaptions[s.caption]
-            : s.caption;
-        return `
-        <div class="carousel-slide${i === 0 ? " active" : ""}" data-slide="${i}">
-          <div class="carousel-stage${s.lineart ? " is-lineart" : ""}">
-            <img src="${escapeHtml(resolvePath(s.src))}" alt="${escapeHtml(s.alt || "")}" />
+  function directionNumber(i) {
+    return String(i + 1).padStart(2, "0");
+  }
+
+  function researchImage(direction) {
+    return `<img class="research-art" src="${escapeHtml(resolvePath(direction.image))}"
+      width="1536" height="1024" alt="${escapeHtml(tr(direction.alt))}" />`;
+  }
+
+  function renderCarousel(directions) {
+    if (!directions.length) return "";
+    const items = directions.map((d, i) => `
+        <div class="carousel-slide${i === 0 ? " active" : ""}">
+          <div class="carousel-stage">${researchImage(d)}</div>
+          <a class="carousel-caption" href="research.html#${escapeHtml(d.id)}">
+            <span class="figure-number">${tr("Fig.")} ${directionNumber(i)}</span>
+            <span>${escapeHtml(tr(d.caption || d.title))}</span>
+          </a>
+        </div>`).join("");
+    const dots = directions.map((d, i) => `
+      <button type="button" class="carousel-dot" aria-current="${i === 0}"
+        aria-label="${escapeHtml(tr(d.title))}"></button>`).join("");
+    return `
+      <div class="carousel-wrap" id="home-carousel">
+        ${items}
+        ${directions.length > 1 ? `
+          <div class="carousel-controls">
+            <button type="button" class="carousel-btn carousel-prev" aria-label="${tr("Previous illustration")}">←</button>
+            ${dots}
+            <button type="button" class="carousel-btn carousel-next" aria-label="${tr("Next illustration")}">→</button>
           </div>
-          ${
-            caption || slides.length > 1
-              ? `<div class="carousel-bar">
-                  <span class="carousel-caption">${caption ? escapeHtml(caption) : ""}</span>
-                  ${
-                    slides.length > 1
-                      ? `<span class="carousel-dots">${slides
-                          .map(
-                            (_, d) =>
-                              `<button type="button" class="carousel-dot${
-                                d === i ? " active" : ""
-                              }" data-dot="${d}" aria-label="Slide ${d + 1}"></button>`
-                          )
-                          .join("")}</span>`
-                      : ""
-                  }
-                </div>`
-              : ""
-          }
-        </div>`;
-      })
-      .join("");
-    const arrows =
-      slides.length > 1
-        ? `
-        <button type="button" class="carousel-btn carousel-prev" aria-label="Previous">&lsaquo;</button>
-        <button type="button" class="carousel-btn carousel-next" aria-label="Next">&rsaquo;</button>`
-        : "";
-    return `<div class="carousel-wrap" id="home-carousel">${items}${arrows}</div>`;
+        ` : ""}
+      </div>`;
   }
 
   function bindCarousel(root) {
@@ -241,21 +238,20 @@
     if (!wrap) return;
     const slides = wrap.querySelectorAll(".carousel-slide");
     if (slides.length <= 1) return;
+    const dots = wrap.querySelectorAll(".carousel-dot");
     let idx = 0;
 
     function go(next) {
       idx = (next + slides.length) % slides.length;
       slides.forEach((el, i) => {
         el.classList.toggle("active", i === idx);
-        el.querySelectorAll(".carousel-dot").forEach((dot) => {
-          dot.classList.toggle("active", Number(dot.dataset.dot) === idx);
-        });
+        dots[i].setAttribute("aria-current", String(i === idx));
       });
     }
 
     function startAuto() {
       if (
-        window.matchMedia &&
+        wrap.matches(":hover, :focus-within") ||
         window.matchMedia("(prefers-reduced-motion: reduce)").matches
       ) {
         return;
@@ -271,26 +267,13 @@
       }
     }
 
-    const prev = wrap.querySelector(".carousel-prev");
-    const next = wrap.querySelector(".carousel-next");
-    if (prev)
-      prev.addEventListener("click", () => {
-        go(idx - 1);
-        startAuto();
-      });
-    if (next)
-      next.addEventListener("click", () => {
-        go(idx + 1);
-        startAuto();
-      });
-    wrap.querySelectorAll(".carousel-dot").forEach((d) =>
-      d.addEventListener("click", () => {
-        go(Number(d.dataset.dot));
-        startAuto();
-      })
-    );
+    wrap.querySelector(".carousel-prev").addEventListener("click", () => go(idx - 1));
+    wrap.querySelector(".carousel-next").addEventListener("click", () => go(idx + 1));
+    dots.forEach((dot, i) => dot.addEventListener("click", () => go(i)));
     wrap.addEventListener("mouseenter", stopAuto);
     wrap.addEventListener("mouseleave", startAuto);
+    wrap.addEventListener("focusin", stopAuto);
+    wrap.addEventListener("focusout", startAuto);
     startAuto();
   }
 
@@ -303,7 +286,15 @@
       currentLang === "zh" && zh.meta.introParagraphs
         ? zh.meta.introParagraphs
         : data.meta.introParagraphs;
-    const intros = introList.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+    const university = data.meta.universityLogo;
+    const name = currentLang === "zh" ? zh.meta.universityAlt || university.alt : university.alt;
+    const universityLink = `<a href="${escapeHtml(university.url)}">${escapeHtml(name)}</a>`;
+    const intros = introList.map((p) => {
+      const text = escapeHtml(p)
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace("{university}", universityLink);
+      return `<p>${text}</p>`;
+    }).join("");
     const recruit =
       currentLang === "zh"
         ? zh.meta.recruitmentCallout || data.meta.recruitmentCallout
@@ -352,10 +343,11 @@
       })
       .join("");
 
-    const directionsHtml = (data.meta.homeDirections || [])
+    const directionsHtml = data.research
       .map(
-        (d) => `
-        <a class="home-dir-card" href="${escapeHtml(d.href)}">
+        (d, i) => `
+        <a class="home-dir-card" href="research.html#${escapeHtml(d.id)}">
+          <span class="direction-number">${directionNumber(i)}</span>
           <div class="home-dir-title">${escapeHtml(tr(d.title))}</div>
           <div class="home-dir-desc">${escapeHtml(tr(d.summary))}</div>
         </a>`
@@ -400,7 +392,7 @@
         <div class="home-main">
           <h1>${escapeHtml(welcome)}</h1>
           ${intros}
-          ${renderCarousel(data.meta.slides)}
+          ${renderCarousel(data.research)}
           ${logosHtml}
         </div>
         <aside class="news-well" aria-label="${escapeHtml(tr("News"))}">
@@ -454,62 +446,28 @@
   }
 
   function renderResearch(main) {
-    const r = data.research;
-    const figHtml =
-      r.figure && r.figure.src
-        ? `<figure class="tool-arch-fig${r.figure.lineart ? " is-lineart" : ""}">
-            <img src="${escapeHtml(resolvePath(r.figure.src))}" alt="${escapeHtml(
-            r.figure.alt || "Research stack"
-          )}" />
-            ${
-              r.figure.caption
-                ? `<figcaption>${escapeHtml(tr(r.figure.caption))}</figcaption>`
-                : ""
-            }
-          </figure>`
-        : "";
+    const sections = data.research.map((d, i) => {
+      const items = d.items.map((item) => `
+        <div>
+          <dt>${escapeHtml(tr(item.name))}</dt>
+          <dd>${escapeHtml(tr(item.note))}</dd>
+        </div>`).join("");
 
-    const tiersHtml = (r.tiers || [])
-      .slice()
-      .reverse()
-      .map((tier) => {
-        const itemsHtml = (tier.items || [])
-          .map(
-            (it) => `
-            <div class="tier-chip">
-              <strong>${escapeHtml(tr(it.name))}</strong>
-              <span>${escapeHtml(tr(it.note))}</span>
-            </div>`
-          )
-          .join("");
-
-        return `
-          <div class="research-tier tier-${escapeHtml(tier.num)}">
-            <div class="tier-rail">
-              <span class="tier-num">${escapeHtml(tier.num)}</span>
-              <span class="tier-label">${escapeHtml(tr(tier.label))}</span>
-            </div>
-            <div class="tier-body">
-              <div class="tier-head">
-                <h3>${escapeHtml(tr(tier.title))}</h3>
-                ${
-                  tier.links && tier.links.length
-                    ? `<div class="inline-links">${renderInlineLinks(tier.links)}</div>`
-                    : ""
-                }
-              </div>
-              <p class="tier-summary">${escapeHtml(tr(tier.summary))}</p>
-              <div class="tier-chips">${itemsHtml}</div>
-            </div>
-          </div>`;
-      })
-      .join("");
+      return `
+        <section id="${escapeHtml(d.id)}" class="research-direction">
+          <div class="research-overview">
+            <h2><span class="direction-number">${directionNumber(i)}</span>${escapeHtml(tr(d.title))}</h2>
+            <p>${escapeHtml(tr(d.summary))}</p>
+          </div>
+          ${researchImage(d)}
+          <dl class="research-topics">${items}</dl>
+          <div class="inline-links">${renderInlineLinks(d.links)}</div>
+        </section>`;
+    }).join("");
 
     main.innerHTML = `
-      <h1>${escapeHtml(tr("Research"))}</h1>
-      <p class="research-lead">${escapeHtml(tr(r.intro))}</p>
-      ${figHtml}
-      <div class="research-stack">${tiersHtml}</div>
+      <h1>${escapeHtml(tr("Research Directions"))}</h1>
+      ${sections}
     `;
   }
 
@@ -540,9 +498,13 @@
           : `<div class="${photoClass}" aria-hidden="true">${escapeHtml(initials)}</div>`;
 
         const links = [...(m.links || [])];
-        if (m.email) {
-          links.push({ label: "Email", url: `mailto:${m.email}` });
-        }
+        const linksHtml = renderInlineLinks(links);
+        const emailBtn = m.email
+          ? `<button type="button" class="inline-link-btn" data-group="${groupKey}" data-idx="${idx}">${escapeHtml(
+              tr("E-mail")
+            )}</button>`
+          : "";
+        const actionsHtml = [linksHtml, emailBtn].filter(Boolean).join(" ");
 
         const roleLabel = tr(m.shortRole || m.role);
 
@@ -559,8 +521,8 @@
               </h4>
               <p class="member-role">${escapeHtml(roleLabel)}</p>
               ${
-                links.length
-                  ? `<div class="inline-links">${renderInlineLinks(links)}</div>`
+                actionsHtml
+                  ? `<div class="inline-links">${actionsHtml}</div>`
                   : ""
               }
             </div>
@@ -591,17 +553,62 @@
     const photoStyle = person.photoPos
       ? ` style="object-position:${escapeHtml(person.photoPos)}"`
       : "";
-    const links = [...(person.links || [])];
+
+    const rows = [
+      {
+        label: tr("Name"),
+        value: `<strong>${escapeHtml(tr(person.name))}</strong>`
+      },
+      {
+        label: tr("Role"),
+        value: escapeHtml(tr(person.role))
+      }
+    ];
+
     if (person.email) {
-      links.push({ label: "Email", url: `mailto:${person.email}` });
+      rows.push({
+        label: tr("E-mail"),
+        value: escapeHtml(formatEmail(person.email))
+      });
     }
+
+    if (person.researchArea) {
+      rows.push({
+        label: tr("Research Area"),
+        value: escapeHtml(tr(person.researchArea))
+      });
+    }
+
+    if (person.bio) {
+      rows.push({
+        label: tr("Bio"),
+        value: escapeHtml(tr(person.bio))
+      });
+    }
+
+    if (person.links && person.links.length) {
+      rows.push({
+        label: tr("Links"),
+        value: `<div class="inline-links">${renderInlineLinks(person.links)}</div>`
+      });
+    }
+
+    const kvHtml = rows
+      .map(
+        (r) => `
+        <div class="modal-kv-row">
+          <span class="modal-kv-label">${escapeHtml(r.label)}:</span>
+          <span class="modal-kv-value">${r.value}</span>
+        </div>`
+      )
+      .join("");
 
     overlay.innerHTML = `
       <div class="modal-dialog">
         <button type="button" class="modal-close" id="modal-close-btn" aria-label="${escapeHtml(
           tr("Close")
         )}">&times;</button>
-        <div class="modal-top">
+        <div class="modal-layout">
           ${
             person.photo
               ? `<img class="${photoClass}" src="${escapeHtml(
@@ -609,28 +616,8 @@
                 )}" alt="${escapeHtml(person.name)}"${photoStyle} />`
               : ""
           }
-          <div class="modal-meta">
-            <h3>${escapeHtml(tr(person.name))}</h3>
-            <p class="member-role">${escapeHtml(tr(person.role))}</p>
-            ${
-              person.email
-                ? `<p class="modal-email"><a href="mailto:${escapeHtml(
-                    person.email
-                  )}">${escapeHtml(person.email)}</a></p>`
-                : ""
-            }
-          </div>
+          <div class="modal-kv">${kvHtml}</div>
         </div>
-        ${
-          person.bio
-            ? `<p class="modal-bio">${escapeHtml(tr(person.bio))}</p>`
-            : ""
-        }
-        ${
-          links.length
-            ? `<div class="inline-links modal-links">${renderInlineLinks(links)}</div>`
-            : ""
-        }
       </div>
     `;
 
@@ -664,7 +651,7 @@
               <li>
                 <strong>${escapeHtml(a.name)}</strong>${
                 a.year ? ` (${escapeHtml(a.year)})` : ""
-              }${a.note ? ` &mdash; ${escapeHtml(a.note)}` : ""}${
+              }${
                 a.links && a.links.length
                   ? ` <span class="news-links">${renderInlineLinks(a.links)}</span>`
                   : ""
@@ -1052,7 +1039,7 @@
               return `
                 <li class="pub-item">
                   <div class="pub-title">${escapeHtml(p.title)}</div>
-                  <div class="pub-authors">${highlightFaculty(p.authors)}</div>
+                  <div class="pub-authors">${escapeHtml(p.authors)}</div>
                   <div class="pub-venue">${escapeHtml(p.venue)}</div>
                   ${
                     actionLinks || bibBtn

@@ -3,6 +3,7 @@ window.SITE_DATA = window.SITE_DATA || {};
 
 window.SITE_DATA.meta = {
   brand: "MChecklab",
+  wordmark: "assets/mchecklab.svg",
   labName: "Model Checking & Verification Lab",
   welcomeTitle: "Welcome to MChecklab",
   affiliation: "School of Software Engineering, East China Normal University",
@@ -13,48 +14,13 @@ window.SITE_DATA.meta = {
   },
   copyrightYear: "2026",
   introParagraphs: [
-    "School of Software Engineering, East China Normal University — led by Prof. Geguang Pu and Prof. Jianwen Li."
+    "We are a formal verification group at {university}’s School of Software Engineering, led by Professors Geguang Pu and Jianwen Li.",
+    "Our first goal is to **make formal verification as routine as compilation**. After each change to a program or circuit, engineers should get a proof that the design meets its specification or a counterexample they can replay. Our second goal is to **make AI agents provably safe**. We want to guarantee that agents stay within their permissions even when they change plans or combine tools in unexpected ways.",
+    "To pursue these goals, we study model checking algorithms such as IC3/PDR and build SAT solvers and automated verifiers to check larger systems in less time."
   ],
   recruitmentCallout:
     "Open positions are TBD; we welcome research and industrial collaborations",
   recruitmentLinkText: "(more info)",
-  slides: [
-    {
-      src: "assets/arch-lab-overview.svg",
-      alt: "MChecklab four-layer research stack: Algorithms, SAT Solvers & Model Checkers, Verification Applications, and Agent",
-      caption: "MChecklab Research Architecture — Foundations, Core Engines & Applications",
-      lineart: true
-    },
-    {
-      src: "assets/slide-model-checking.jpg",
-      alt: "Model checking illustration with INIT, opposing approximation gates, SAFE, and BUG",
-      caption: "Model Checking — IC3/PDR & Complementary Approximate Reachability (CAR)",
-      lineart: true
-    },
-    {
-      src: "assets/slide-agent-safety.jpg",
-      alt: "Agent safety illustration with an automaton passing actions through a G(safe) verifier arch",
-      caption: "Agent Safety — Formal Checking & Runtime Guarding for Autonomous Agents",
-      lineart: true
-    }
-  ],
-  homeDirections: [
-    {
-      title: "Model Checking Algorithms",
-      summary: "IC3/PDR, CAR (Complementary Approximate Reachability), SAT solvers, and model checking tools.",
-      href: "research.html"
-    },
-    {
-      title: "Model Checking Applications",
-      summary: "C2Btor (C verification), SmartMC (smart contracts), and C2Verilog (C ↔ Verilog equivalence).",
-      href: "artifacts.html"
-    },
-    {
-      title: "Agent",
-      summary: "Automated verification and agent safety.",
-      href: "tools/agent-verifier.html"
-    }
-  ],
   homeHighlights: [
     {
       icon: "🏆",
