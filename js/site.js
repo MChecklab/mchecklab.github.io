@@ -775,7 +775,7 @@
 
     main.innerHTML = `
       <h1>${escapeHtml(tr("Artifacts"))}</h1>
-      <p>${escapeHtml(tr("Artifacts intro"))}</p>
+      <p>${escapeHtml(tr("Explore the verification tools and model checkers developed at MChecklab."))}</p>
 
       <h2>${escapeHtml(tr("Flagship Tools"))}</h2>
       <div class="flagship-list">${flagshipHtml}</div>
@@ -809,23 +809,21 @@
       )
       .join("");
 
-    const overviewFig =
-      tool.overviewFigure && tool.overviewFigure.src
-        ? `<figure class="tool-arch-fig${
-            tool.overviewFigure.lineart ? " is-lineart" : ""
-          }">
-            <img src="${escapeHtml(
-              resolvePath(tool.overviewFigure.src)
-            )}" alt="${escapeHtml(tool.overviewFigure.alt || tool.name)}" />
-            ${
-              tool.overviewFigure.caption
-                ? `<figcaption>${escapeHtml(
-                    tr(tool.overviewFigure.caption)
-                  )}</figcaption>`
-                : ""
-            }
-          </figure>`
+    const diagram = tool.overviewFigure;
+    let overviewFig = "";
+    if (diagram && diagram.src) {
+      const src = escapeHtml(resolvePath(diagram.src));
+      const img = `<img src="${src}" alt="${escapeHtml(tr(diagram.alt || tool.name))}" />`;
+      const fullSize = `href="${src}" target="_blank" rel="noopener"`;
+      const caption = escapeHtml(tr(diagram.caption));
+      const zoom = diagram.fullSize
+        ? `<a ${fullSize}>${escapeHtml(tr("View full-size diagram"))}</a>`
         : "";
+      overviewFig = `<figure class="tool-arch-fig${diagram.lineart ? " is-lineart" : ""}">
+        ${diagram.fullSize ? `<a ${fullSize} tabindex="-1">${img}</a>` : img}
+        ${caption || zoom ? `<figcaption>${[caption, zoom].filter(Boolean).join(" ")}</figcaption>` : ""}
+      </figure>`;
+    }
 
     const archFig =
       tool.architecture && tool.architecture.figure && tool.architecture.figure.src
@@ -888,6 +886,12 @@
             .map((c) => `<li>${escapeHtml(tr(c))}</li>`)
             .join("")}</ul>`
         : "";
+
+    const verdictsHtml = (tool.verdicts || [])
+      .map(
+        (v) => `<li><strong>${escapeHtml(v.label)}</strong> — ${escapeHtml(tr(v.text))}</li>`
+      )
+      .join("");
 
     const updatesHtml = (tool.updates || [])
       .map(
@@ -956,10 +960,10 @@
         }
       </div>
 
-      <section class="highlights-well">
+      ${awardsHtml ? `<section class="highlights-well">
         <h2>${escapeHtml(tr("Highlights & Awards"))}</h2>
         <ul class="plain-list">${awardsHtml}</ul>
-      </section>
+      </section>` : ""}
 
       <section>
         <h2>${escapeHtml(tr("Overview"))}</h2>
@@ -976,12 +980,17 @@
         ${archComponents}
       </section>
 
+      ${verdictsHtml ? `<section class="highlights-well">
+        <h2>${escapeHtml(tr("How to read the results"))}</h2>
+        <ul class="plain-list">${verdictsHtml}</ul>
+      </section>` : ""}
+
       ${resultsTableHtml}
 
-      <section>
+      ${updatesHtml ? `<section>
         <h2>${escapeHtml(tr("Updates & Results"))}</h2>
         <ul class="updates-list">${updatesHtml}</ul>
-      </section>
+      </section>` : ""}
 
       ${papersHtml}
     `;
