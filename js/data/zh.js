@@ -37,8 +37,8 @@ window.ZH_I18N = {
     "Note: Edit js/data.js to update member entries and photos.":
       "提示：直接编辑 js/data.js 即可更新成员信息与头像。",
     Artifacts: "工具",
-    "Artifacts intro":
-      "MChecklab 开发的开源验证工具与模型检测器。核心工具均设有独立专题页，用于展示架构、获奖成果与定期进展。",
+    "Explore the verification tools and model checkers developed at MChecklab.":
+      "这里汇集了 MChecklab 开发的验证工具与模型检测器。",
     "Flagship Tools": "核心工具",
     "Research Directions": "研究方向",
     "Fig.": "图",
@@ -207,8 +207,6 @@ window.ZH_I18N = {
       "🥉 SuperCAR 获 HWMCC'24 位级安全赛道第 3 名（铜牌）。",
     "📄 Preprint released: \"BTOR2-Based C Program Verification via Hardware Model Checking\" (arXiv:2607.17622).":
       "📄 预印本发布：《BTOR2-Based C Program Verification via Hardware Model Checking》（arXiv:2607.17622）。",
-    "Awards and recognition to be added (edit js/data/tools.js).":
-      "获奖与成果信息待补充（编辑 js/data/tools.js）。",
     "Awards and benchmark highlights to be added (edit js/data/tools.js).":
       "获奖与评测亮点待补充（编辑 js/data/tools.js）。",
     "Architecture diagram placeholder — add an image to assets/ and set flagshipTools[].architecture.figure in js/data/tools.js.":
@@ -337,8 +335,8 @@ window.ZH_I18N = {
       "支持原生 BTOR2 数组、IC3/PDR、CAR 与字级 BMC 的位级/字级硬件模型检测器。",
     "Verifies C program safety assertions via word-level BTOR2 hardware model checking and witness validation.":
       "通过字级 BTOR2 硬件模型检测与 witness 校验完成 C 程序安全性断言验证。",
-    "Automated model checking tool for smart contract safety and security properties.":
-      "面向智能合约安全性与安全属性的自动化模型检测工具。",
+    "Checks whether assertions in Solidity contracts hold across transaction sequences of any length.":
+      "检查 Solidity 合约中的断言在任意长度的交易序列中是否始终成立。",
     "Combines autonomous/LLM agents with model checkers and solvers for automated verification and safety.":
       "结合自主/大模型智能体与模型检测器及求解器，实现自动验证与安全保障。",
     "🥉 HWMCC'25 #3 (Bronze Medal)": "🥉 HWMCC'25 第 3 名（铜牌）",
@@ -415,18 +413,32 @@ window.ZH_I18N = {
     "Preprint released: \"BTOR2-Based C Program Verification via Hardware Model Checking\" (arXiv:2607.17622).":
       "预印本发布：《BTOR2-Based C Program Verification via Hardware Model Checking》（arXiv:2607.17622）。",
 
-    "Automated verification tool for smart contract safety and security properties.":
-      "面向智能合约安全性与安全属性的自动化验证工具。",
-    "Dedicated tool page for SmartMC, presenting its contract modeling and checking architecture, highlighted achievements, and periodic updates.":
-      "SmartMC 独立专题页，展示合约建模与验证架构、获奖成果与定期更新。",
-    "Awards and recognition to be added (edit flagshipTools in js/data.js).":
-      "获奖与成果信息待补充（编辑 js/data.js 中的 flagshipTools）。",
-    "SmartMC is a smart contract verification tool developed in FMV Lab. Add details on supported contract languages/bytecode (e.g., Solidity / EVM), target vulnerability classes, and property specifications here.":
-      "SmartMC 是 FMV Lab 开发的智能合约验证工具，可在此补充支持的合约语言/字节码（如 Solidity / EVM）、目标漏洞类别与属性规约。",
-    "Outline the SmartMC verification pipeline—contract parsing and intermediate representation, state/transaction modeling, verification backend, and counterexample reporting.":
-      "可在此介绍 SmartMC 的验证流水线——合约解析与中间表示、状态/交易建模、验证后端与反例报告。",
-    "Tool page created. Add release notes, benchmark results, and awards here.":
-      "工具页面已创建，可在此定期补充发布日志、实验结果与获奖情况。",
+    "Model checking for Solidity contracts":
+      "面向 Solidity 合约的模型检查",
+    "SmartMC verifies safety properties of smart contracts written in a subset of Solidity. For example, can repeated calls to a token contract push the total supply above its cap? Starting at deployment, SmartMC tracks how each transaction changes the contract’s state. It can prove that an assertion holds in the model without setting a limit on the number of transactions.":
+      "SmartMC 用模型检查验证智能合约的安全性质，目前支持 Solidity 的一个子集。例如，反复调用代币合约，是否可能让代币总量超过发行上限？SmartMC 从合约部署开始，跟踪每笔交易如何改变合约状态。它可以在模型中证明一条断言始终成立，无需预先限定交易笔数。",
+    "A Solidity contract is translated into a GOTO program and then a BTOR2 model. Each property gets a reduced model and its own verification result.":
+      "Solidity 合约先转换为 GOTO 程序，再编码为 BTOR2 模型。每条性质分别对应一个约简后的模型和一项验证结果。",
+    "SmartMC builds one transition system for the contract, then reduces it separately for each property.":
+      "SmartMC 为合约构建一个状态迁移系统，再针对每条性质分别约简。",
+    "View full-size diagram":
+      "查看原图",
+    "SmartMC checks each property in three stages.":
+      "SmartMC 分三个阶段验证每条性质。",
+    "The frontend combines the contract with a driver that runs the constructor once and models subsequent transactions.":
+      "前端为合约加入验证驱动程序，执行一次构造函数，再模拟后续交易。",
+    "The backend encodes the contract in BTOR2 and uses abstraction, slicing and simplification to reduce the model for each property.":
+      "后端将合约编码为 BTOR2 模型，并针对每条性质进行抽象、切片和化简。",
+    "SmartMC runs rIC3, Pono and SimpleCAR on the reduced models. It checks candidate counterexamples before reporting a violation.":
+      "SmartMC 调用 rIC3、Pono 和 SimpleCAR 检查约简后的模型。只有确认反例有效后，才会报告相应性质不成立。",
+    "How to read the results":
+      "如何理解验证结果",
+    "SmartMC has proved the property in the model. For an assertion, it also confirms that execution can reach it.":
+      "已证明该性质在模型中成立。对于断言，SmartMC 还会确认至少有一条执行路径能到达这条断言。",
+    "SmartMC has confirmed a counterexample that violates the property.":
+      "已确认存在违反该性质的反例。",
+    "SmartMC could neither establish the property nor confirm a counterexample.":
+      "尚未证明该性质成立，也未确认反例。",
 
     "Combining LLM-based agents with formal verification engines.":
       "结合大模型智能体与形式化验证引擎。",

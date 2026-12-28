@@ -211,37 +211,34 @@ window.SITE_DATA.flagshipTools = [
     icon: "assets/icons/great-ball.svg",
     name: "SmartMC",
     category: "Smart Contract Verification",
-    tagline: "Automated verification tool for smart contract safety and security properties.",
-    summary: "Automated model checking tool for smart contract safety and security properties.",
+    tagline: "Model checking for Solidity contracts",
+    summary: "Checks whether assertions in Solidity contracts hold across transaction sequences of any length.",
     shortAwards: [],
     paperLinks: [],
     links: [],
-    awards: [
-      {
-        text: "Awards and recognition to be added (edit js/data/tools.js).",
-        isPlaceholder: true
-      }
-    ],
+    awards: [],
     overview:
-      "SmartMC is a smart contract verification tool developed in MChecklab. Add details on supported contract languages/bytecode (e.g., Solidity / EVM), target vulnerability classes, and property specifications here.",
+      "SmartMC verifies safety properties of smart contracts written in a subset of Solidity. For example, can repeated calls to a token contract push the total supply above its cap? Starting at deployment, SmartMC tracks how each transaction changes the contract’s state. It can prove that an assertion holds in the model without setting a limit on the number of transactions.",
+    overviewFigure: {
+      src: "assets/arch-smartmc.png",
+      alt: "A Solidity contract is translated into a GOTO program and then a BTOR2 model. Each property gets a reduced model and its own verification result.",
+      caption: "SmartMC builds one transition system for the contract, then reduces it separately for each property.",
+      fullSize: true
+    },
     architecture: {
-      description:
-        "Outline the SmartMC verification pipeline—contract parsing and intermediate representation, state/transaction modeling, verification backend, and counterexample reporting.",
-      figure: null,
+      description: "SmartMC checks each property in three stages.",
       components: [
-        "Contract Frontend & IR — to be updated.",
-        "Semantic / Transaction Model — to be updated.",
-        "Verification Engine — to be updated.",
-        "Counterexample & Diagnostic Output — to be updated."
+        "The frontend combines the contract with a driver that runs the constructor once and models subsequent transactions.",
+        "The backend encodes the contract in BTOR2 and uses abstraction, slicing and simplification to reduce the model for each property.",
+        "SmartMC runs rIC3, Pono and SimpleCAR on the reduced models. It checks candidate counterexamples before reporting a violation."
       ]
     },
-    updates: [
-      {
-        date: "2026",
-        text: "Tool page created. Add release notes, benchmark results, and awards here.",
-        isPlaceholder: true
-      }
+    verdicts: [
+      { label: "SAFE", text: "SmartMC has proved the property in the model. For an assertion, it also confirms that execution can reach it." },
+      { label: "UNSAFE", text: "SmartMC has confirmed a counterexample that violates the property." },
+      { label: "UNKNOWN", text: "SmartMC could neither establish the property nor confirm a counterexample." }
     ],
+    updates: [],
     relatedPapers: []
   },
   {
