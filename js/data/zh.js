@@ -421,6 +421,7 @@ window.ZH_I18N = {
       "Solidity 合约先转换为 GOTO 程序，再编码为 BTOR2 模型。每条性质分别对应一个约简后的模型和一项验证结果。",
     "SmartMC builds one transition system for the contract, then reduces it separately for each property.":
       "SmartMC 为合约构建一个状态迁移系统，再针对每条性质分别约简。",
+    "Download Core (Linux x86_64)": "下载核心程序（Linux x86_64）",
     "View full-size diagram":
       "查看原图",
     "SmartMC checks each property in three stages.":

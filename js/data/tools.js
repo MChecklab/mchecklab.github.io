@@ -215,7 +215,10 @@ window.SITE_DATA.flagshipTools = [
     summary: "Checks whether assertions in Solidity contracts hold across transaction sequences of any length.",
     shortAwards: [],
     paperLinks: [],
-    links: [],
+    links: [
+      { label: "GitHub", url: "https://github.com/ppdd12/SmartMC" },
+      { label: "Download Core (Linux x86_64)", url: "https://github.com/ppdd12/SmartMC/raw/refs/heads/main/SmartMC-linux-x86_64.zip" }
+    ],
     awards: [],
     overview:
       "SmartMC verifies safety properties of smart contracts written in a subset of Solidity. For example, can repeated calls to a token contract push the total supply above its cap? Starting at deployment, SmartMC tracks how each transaction changes the contract’s state. It can prove that an assertion holds in the model without setting a limit on the number of transactions.",
